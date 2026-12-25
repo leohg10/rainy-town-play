@@ -140,7 +140,8 @@
     <h1>Rain, after midnight</h1>
     <p class="sub">Uma cidade pequena. Chuva forte. Nenhum lugar para ir.</p>
     <button id="go" disabled>Carregando…</button>
-    <div class="keys"><span><b>W A S D</b>andar/pilotar</span><span><b>Mouse</b>olhar</span><span><b>Shift</b>correr</span><span><b>Espaço</b>pular</span><span><b>F</b>interagir/pilotar</span><span><b>C</b><b>Ctrl</b>agachar</span><span><b>Q</b>ações</span><span><b>Tab</b>conquistas</span><span><b>Esc</b>pausa</span></div>
+    <div class="keys"><span><b>W A S D</b>andar/pilotar</span><span><b>Mouse</b>olhar</span><span><b>Shift</b>correr</span><span><b>Espaço</b>pular</span><span><b>F</b>interagir/pilotar</span><span><b>C</b><b>Ctrl</b>agachar</span><span><b>Q</b>ações</span><span><b>J</b>diário</span><span><b>Tab</b>conquistas</span><span><b>Esc</b>pausa</span></div>
+    <div class="tips-pick"><span>Dicas</span><span class="seg" data-tips></span><p class="tips-text" data-tips-text></p></div>
     <p class="sub" style="margin:18px 0 0;font-size:13px">Recomendamos usar fones de ouvido.</p>
   </div>
 </div>
@@ -151,11 +152,18 @@
       <p class="sub">A chuva espera por você.</p>
       <nav class="pm-list" aria-label="Menu de pausa">
         <button id="resume" class="pm-item primary" type="button"><span class="pm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="pm-label">Continuar</span></button>
+        <button class="pm-item" type="button" data-go="journal"><span class="pm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h11.5v17H6a1.8 1.8 0 0 1-1.8-1.8V5.3A1.8 1.8 0 0 1 6 3.5zM8 3.5v17M11 8h4M11 11.5h4"/></g></svg></span><span class="pm-label">Diário</span><span class="pm-badge" data-quest-count>0/0</span><span class="pm-chev" aria-hidden="true">›</span></button>
         <button class="pm-item" type="button" data-go="achievements"><span class="pm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg></span><span class="pm-label">Conquistas</span><span class="pm-badge" data-ach-count>0/0</span><span class="pm-chev" aria-hidden="true">›</span></button>
         <button class="pm-item" type="button" data-go="options"><span class="pm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></g></svg></span><span class="pm-label">Opções</span><span class="pm-chev" aria-hidden="true">›</span></button>
         <button class="pm-item" type="button" data-go="help"><span class="pm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></svg></span><span class="pm-label">Ajuda</span><span class="pm-chev" aria-hidden="true">›</span></button>
       </nav>
-      <p class="pm-foot"><kbd>Esc</kbd> continuar &nbsp;·&nbsp; <kbd>Tab</kbd> conquistas</p>
+      <p class="pm-foot"><kbd>Esc</kbd> continuar &nbsp;·&nbsp; <kbd>J</kbd> diário &nbsp;·&nbsp; <kbd>Tab</kbd> conquistas</p>
+    </section>
+
+    <section class="screen" data-screen="journal" aria-labelledby="jrTitle" hidden>
+      <div class="pm-head"><button class="pm-back" type="button" data-back><span aria-hidden="true">‹</span>Voltar</button><h2 id="jrTitle">Diário</h2><span></span></div>
+      <div class="jr"><nav class="jr-list" id="jr-list" aria-label="Histórias"></nav><article class="jr-page" id="jr-page" aria-live="polite"></article></div>
+      <p class="pm-foot"><kbd>J</kbd> voltar ao jogo</p>
     </section>
 
     <section class="screen" data-screen="achievements" aria-labelledby="achTitle" hidden>
@@ -168,6 +176,11 @@
 
     <section class="screen" data-screen="options" aria-labelledby="optTitle" hidden>
       <div class="pm-head"><button class="pm-back" type="button" data-back><span aria-hidden="true">‹</span>Voltar</button><h2 id="optTitle">Opções</h2><span></span></div>
+      <div class="opt-group">
+        <h3>Exploração</h3>
+        <div class="row tog"><span>Dicas</span><span class="seg" data-tips></span></div>
+        <p class="tips-text" data-tips-text></p>
+      </div>
       <div class="opt-group">
         <h3>Áudio</h3>
         <label class="row">Volume geral<input type="range" id="s-master" min="0" max="100" step="1"><output for="s-master"></output></label>
@@ -203,6 +216,7 @@
         <h3>Ações</h3>
         <div class="help-row"><span>Interagir / subir na moto</span><span><kbd>F</kbd></span></div>
         <div class="help-row"><span>Roda de ações</span><span><kbd>Q</kbd></span></div>
+        <div class="help-row"><span>Diário das histórias</span><span><kbd>J</kbd></span></div>
         <div class="help-row"><span>Conquistas</span><span><kbd>Tab</kbd></span></div>
         <div class="help-row"><span>Pausa</span><span><kbd>Esc</kbd></span></div>
       </div>
@@ -212,7 +226,7 @@
         <div class="wheel-side"><small>Direita</small>Cigarro · Vape · Pamonha</div>
       </div>
       <p class="help-touch">Segure <kbd>Q</kbd>, aponte com o mouse e solte para escolher. Um toque rápido deixa a roda aberta até você clicar.</p>
-      <p class="help-note">Ninguém vai te dizer aonde ir. Não há setas nem lista de tarefas, só a cidade e quem ainda está acordado nela. Ande sem pressa, puxe conversa, mexa nas coisas. Algumas portas só se abrem pra quem presta atenção.</p>
+      <p class="help-note">Ande sem pressa, leia o que deixaram pela rua e puxe conversa com quem está acordado. Onde alguém esqueceu uma lanterna acesa, há algo para ver. O que você descobrir fica no diário. Se quiser saber aonde ir, ligue as dicas em Opções.</p>
       <p class="help-touch">No celular ou tablet: arraste o lado esquerdo da tela para andar e o direito para olhar. Os botões no canto fazem o resto.</p>
     </section>
   </div>
