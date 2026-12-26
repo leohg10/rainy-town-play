@@ -140,7 +140,7 @@
     <h1>Rain, after midnight</h1>
     <p class="sub">Uma cidade pequena. Chuva forte. Nenhum lugar para ir.</p>
     <button id="go" disabled>Carregando…</button>
-    <div class="keys"><span><b>W A S D</b>andar/pilotar</span><span><b>Mouse</b>olhar</span><span><b>Shift</b>correr</span><span><b>Espaço</b>pular</span><span><b>F</b>interagir/pilotar</span><span><b>C</b><b>Ctrl</b>agachar</span><span><b>Q</b>ações</span><span><b>J</b>diário</span><span><b>Tab</b>conquistas</span><span><b>Esc</b>pausa</span></div>
+    <div class="keys"><span><b>W A S D</b>andar/pilotar</span><span><b>Mouse</b>olhar</span><span><b>Shift</b>correr</span><span><b>Espaço</b>pular</span><span><b>F</b>interagir/pilotar</span><span><b>C</b>agachar</span><span><b>Q</b>ações</span><span><b>J</b>diário</span><span><b>Tab</b>conquistas</span><span><b>Esc</b>pausa</span></div>
     <div class="tips-pick"><span>Dicas</span><span class="seg" data-tips></span><p class="tips-text" data-tips-text></p></div>
     <p class="sub" style="margin:18px 0 0;font-size:13px">Recomendamos usar fones de ouvido.</p>
   </div>
@@ -198,6 +198,7 @@
         <h3>Vídeo</h3>
         <label class="row">Campo de visão<input type="range" id="s-fov" min="55" max="95" step="1"><output for="s-fov"></output></label>
         <div class="row tog"><span>Qualidade</span><span class="seg" id="s-quality"><button type="button" data-q="1">Alta</button><button type="button" data-q="0">Desempenho</button></span></div>
+        <label class="row tog">Tela cheia<input type="checkbox" id="s-full"></label>
         <label class="row tog">Mostrar FPS<input type="checkbox" id="s-fps"></label>
       </div>
       <div class="actions"><button id="reset" class="ghost" type="button">Restaurar padrões</button></div>
@@ -212,7 +213,7 @@
         <div class="help-row"><span>Correr</span><span><kbd>Shift</kbd></span></div>
         <div class="help-row"><span>Pular</span><span><kbd>Espaço</kbd></span></div>
         <div class="help-row"><span>Agachar (alternar)</span><span><kbd>C</kbd></span></div>
-        <div class="help-row"><span>Agachar (segurar)</span><span><kbd>Ctrl</kbd></span></div>
+        <div class="help-row"><span>Agachar (segurar, em tela cheia)</span><span><kbd>Ctrl</kbd></span></div>
         <h3>Ações</h3>
         <div class="help-row"><span>Interagir / subir na moto</span><span><kbd>F</kbd></span></div>
         <div class="help-row"><span>Roda de ações</span><span><kbd>Q</kbd></span></div>
