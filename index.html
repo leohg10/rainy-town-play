@@ -239,14 +239,20 @@
 <div id="wake-fade"></div>
 <script type="module">
   const progress = document.getElementById('loading-progress');
-  window.updateLoading = (percent, status) => {
-    progress.value = Math.max(progress.value, percent);
-    document.getElementById('loading-percent').textContent = `${Math.round(progress.value)}%`;
-    document.getElementById('loading-status').textContent = status;
-  };
+  // `percent` is what has really been done. The bar glides to it instead of jumping, and never passes it.
+  const label = document.getElementById('loading-percent'), text = document.getElementById('loading-status');
+  let target = 0, last = performance.now();
+  (function glide(now) {
+    const dt = Math.min(.1, Math.max(0, now - last) / 1000); last = now;
+    if (progress.value < target) progress.value = Math.min(target, progress.value + Math.max(6, (target - progress.value) * 5) * dt);
+    label.textContent = `${Math.floor(progress.value)}%`;
+    if (!document.body.classList.contains('loaded')) requestAnimationFrame(glide);
+    else { progress.value = 100; label.textContent = '100%'; }
+  })(last);
+  window.updateLoading = (percent, status) => { target = Math.max(target, percent); text.textContent = status; };
   // Paint the loading screen before downloading and evaluating the game modules.
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  window.updateLoading(5, 'Carregando o motor gráfico…');
+  window.updateLoading(2, 'Carregando o motor gráfico…');
   try { await import('./js/main.js'); }
   catch (error) {
     console.error(error);
